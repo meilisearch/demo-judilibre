@@ -22,6 +22,20 @@ function loadRootEnv() {
 }
 loadRootEnv();
 
-const nextConfig: NextConfig = {};
+const nextConfig: NextConfig = {
+  /**
+   * This is a demo over public legal texts, not a site meant to rank. Every
+   * article and decision has its own page, so without this header search
+   * engines index the whole corpus under the Meilisearch domain.
+   */
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+    ];
+  },
+};
 
 export default nextConfig;
